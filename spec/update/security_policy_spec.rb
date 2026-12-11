@@ -47,7 +47,10 @@ RSpec.describe "bundle update with signed gems and a trusted CA" do
     expect(the_bundle).to include_gems "signed_gem 2.0"
   end
 
-  it "fails for an ML-DSA signed gem when OpenSSL does not support ML-DSA", :no_ml_dsa do
+  # ML-DSA signed gem support landed in RubyGems 4.1.0, which is needed for the
+  # expected error message.
+  # https://github.com/ruby/rubygems/commit/8135567fdb5a15679e3dfd080f7695058c401957
+  it "fails for an ML-DSA signed gem when OpenSSL does not support ML-DSA", :no_ml_dsa, rubygems: ">= 4.1.0.a" do
     build_security_repo
     trust_cert Gem::PEMUtilities::PUBLIC_CERT_FILE
 
